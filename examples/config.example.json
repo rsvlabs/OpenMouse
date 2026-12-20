@@ -1,0 +1,30 @@
+{
+  "reverseVerticalScroll": true,
+  "reverseHorizontalScroll": false,
+  "gestureThreshold": 60,
+
+  "buttons": {
+    "back":    { "keystroke": "ctrl+left" },
+    "forward": { "keystroke": "ctrl+right" },
+    "middle":  { "keystroke": "cmd+w" },
+
+    "gesture":      { "open": "Mission Control" },
+    "gestureUp":    { "keystroke": "ctrl+up" },
+    "gestureDown":  { "keystroke": "ctrl+down" },
+    "gestureLeft":  { "keystroke": "cmd+shift+[" },
+    "gestureRight": { "keystroke": "cmd+shift+]" }
+  },
+
+  "appOverrides": {
+    "com.google.Chrome": {
+      "middle": { "keystroke": "cmd+shift+t" }
+    },
+    "com.microsoft.VSCode": {
+      "back":    { "keystroke": "ctrl+-" },
+      "forward": { "keystroke": "ctrl+shift+-" }
+    },
+    "com.apple.finder": {
+      "middle": { "block": true }
+    }
+  }
+}
