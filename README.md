@@ -347,17 +347,22 @@ log stream --predicate 'eventMessage CONTAINS "OpenMouse"'
 ## Uninstall
 
 1. Choose **Quit OpenMouse** from the menu (turn off **Launch at Login** first if you enabled it).
-2. Delete the app and its config:
+2. Remove its permissions **while the app still exists**. `tccutil` finds the app by its
+   bundle ID, so it fails with error -10814 once the app is deleted:
+
+```bash
+tccutil reset Accessibility local.openmouse; tccutil reset ListenEvent local.openmouse
+```
+
+3. Delete the app and its config:
 
 ```bash
 rm -rf ~/Applications/OpenMouse.app ~/.config/openmouse
 ```
 
-3. Remove its entries from Privacy & Security → Accessibility and Input Monitoring, or:
-
-```bash
-tccutil reset Accessibility local.openmouse; tccutil reset ListenEvent local.openmouse
-```
+If you already deleted the app, remove its entries by hand instead: in **System Settings →
+Privacy & Security → Accessibility** and **→ Input Monitoring**, select it and click **−**.
+Also check **General → Login Items & Extensions**.
 
 ## Removing Logi Options+
 
