@@ -86,11 +86,11 @@ There's no prebuilt download. You build it yourself, which takes about 20 second
 know exactly what you're running.
 
 ```bash
-git clone <this-repo-url> MouseRemap
+git clone https://github.com/rsvlabs/OpenMouse.git
 ```
 
 ```bash
-cd MouseRemap && ./build.sh install
+cd OpenMouse && ./build.sh install
 ```
 
 ```bash
