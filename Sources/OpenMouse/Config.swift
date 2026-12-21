@@ -82,16 +82,22 @@ struct Config: Codable {
 
     static var fileURL: URL {
         FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent(".config/mouseremap/config.json")
+            .appendingPathComponent(".config/openmouse/config.json")
     }
 
     /// Loads the config, writing the default one on first run.
     static func load() throws -> Config {
         let url = fileURL
-        if !FileManager.default.fileExists(atPath: url.path) {
-            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(),
-                                                    withIntermediateDirectories: true)
-            try defaultJSON.write(to: url, atomically: true, encoding: .utf8)
+        let fm = FileManager.default
+        if !fm.fileExists(atPath: url.path) {
+            try fm.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            // Carry over a config from the project's earlier name, MouseRemap.
+            let legacy = fm.homeDirectoryForCurrentUser.appendingPathComponent(".config/mouseremap/config.json")
+            if fm.fileExists(atPath: legacy.path) {
+                try fm.copyItem(at: legacy, to: url)
+            } else {
+                try defaultJSON.write(to: url, atomically: true, encoding: .utf8)
+            }
         }
         let data = try Data(contentsOf: url)
         return try JSONDecoder().decode(Config.self, from: data)

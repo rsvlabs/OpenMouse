@@ -16,7 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "computermouse", accessibilityDescription: "MouseRemap")
+        statusItem.button?.image = NSImage(systemSymbolName: "computermouse", accessibilityDescription: "OpenMouse")
 
         let menu = NSMenu()
         menu.addItem(statusLine)
@@ -32,7 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(withTitle: "Open Input Monitoring Settings…", action: #selector(openInputMonitoring), keyEquivalent: "")
         menu.addItem(withTitle: "Show App in Finder", action: #selector(revealApp), keyEquivalent: "")
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Quit MouseRemap", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit OpenMouse", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         for item in menu.items where item.action != nil && item.target == nil
             && item.action != #selector(NSApplication.terminate(_:)) {
             item.target = self
@@ -147,7 +147,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 try SMAppService.mainApp.register()
             }
         } catch {
-            NSLog("MouseRemap: login item change failed: \(error)")
+            NSLog("OpenMouse: login item change failed: \(error)")
         }
         refreshMenu()
     }

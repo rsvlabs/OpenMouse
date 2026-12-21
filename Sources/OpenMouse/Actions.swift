@@ -16,7 +16,7 @@ enum Actions {
     /// Sends a combo such as "cmd+shift+]" or "ctrl+up".
     static func sendKeystroke(_ combo: String) -> Bool {
         guard let (keyCode, flags) = parse(combo) else {
-            NSLog("MouseRemap: can't understand keystroke '\(combo)'")
+            NSLog("OpenMouse: can't understand keystroke '\(combo)'")
             return false
         }
         // A private event source keeps the physical modifier state out of the combo.
@@ -86,7 +86,7 @@ enum Actions {
             }
         }
         guard let appURL = url else {
-            NSLog("MouseRemap: can't find app '\(target)'")
+            NSLog("OpenMouse: can't find app '\(target)'")
             return false
         }
         ws.openApplication(at: appURL, configuration: NSWorkspace.OpenConfiguration())

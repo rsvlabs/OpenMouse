@@ -189,7 +189,7 @@ private final class HIDPPDevice {
         let result = IOHIDDeviceSetReport(device, kIOHIDReportTypeOutput,
                                           CFIndex(LogitechHIDPP.longReportID), report, report.count)
         if result != kIOReturnSuccess {
-            NSLog("MouseRemap: HID++ send to \(name) failed (0x\(String(UInt32(bitPattern: result), radix: 16)))")
+            NSLog("OpenMouse: HID++ send to \(name) failed (0x\(String(UInt32(bitPattern: result), radix: 16)))")
         }
     }
 

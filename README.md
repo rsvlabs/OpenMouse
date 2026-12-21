@@ -1,15 +1,19 @@
-# MouseRemap
+# OpenMouse
 
 **A tiny, open-source replacement for Logi Options+ on macOS.**
 Remap your mouse's extra buttons, including the MX Master's gesture button, with a single
 readable config file. No account, no cloud, no telemetry, no background daemons.
+
+<p align="center">
+  <img src="docs/menu.png" width="380" alt="The OpenMouse menu-bar menu, showing status, Enabled, Reload Config, Edit Config, Launch at Login and the permission shortcuts">
+</p>
 
 - ~700 lines of Swift, no dependencies. You can read the whole thing in an afternoon.
 - **No network code at all.** The binary doesn't link any networking API (see [Verify it yourself](#verify-it-yourself)).
 - A single ~150 KB menu-bar app. No kernel extension, no helper tools, no auto-updater.
 - Built and signed on your own Mac from source.
 
-> MouseRemap is an independent project. It is not affiliated with or endorsed by Logitech.
+> OpenMouse is an independent project. It is not affiliated with or endorsed by Logitech.
 > "Logitech", "Logi", "MX Master" and "Options+" are trademarks of Logitech.
 
 ---
@@ -40,7 +44,7 @@ readable config file. No account, no cloud, no telemetry, no background daemons.
 
 Vendor mouse software tends to be large and closed. It wants an account, a long list of
 system permissions, background services and network access, just to turn a button press
-into a keyboard shortcut. MouseRemap does only that job, with the smallest set of
+into a keyboard shortcut. OpenMouse does only that job, with the smallest set of
 permissions macOS allows, in code you can audit.
 
 ## Features
@@ -94,17 +98,17 @@ cd OpenMouse && ./build.sh install
 ```
 
 ```bash
-open ~/Applications/MouseRemap.app
+open ~/Applications/OpenMouse.app
 ```
 
-`./build.sh` alone builds `build/MouseRemap.app` without installing it.
+`./build.sh` alone builds `build/OpenMouse.app` without installing it.
 
 If Logi Options+ is still installed, **quit it first** (or [remove it](#removing-logi-options)).
 Both apps would otherwise fight over the gesture button.
 
 ## Permissions
 
-On first launch, grant MouseRemap these two permissions in
+On first launch, grant OpenMouse these two permissions in
 **System Settings → Privacy & Security**. The menu has shortcuts to both panes, and
 **Show App in Finder** lets you drag the app into a list if it isn't there.
 
@@ -113,19 +117,19 @@ On first launch, grant MouseRemap these two permissions in
 | **Accessibility** (shown on newer macOS as **System & App Protection Override**) | To see extra mouse-button and scroll events, and to send the key combos you configure | Everything |
 | **Input Monitoring** | To open the mouse's HID++ channel and ask it to report the gesture button | Gesture button only. Deny it if you don't need it. |
 
-MouseRemap picks up the permissions within a few seconds; no restart is needed. If the
+OpenMouse picks up the permissions within a few seconds; no restart is needed. If the
 gesture line in the menu still asks for Input Monitoring after you've allowed it, quit and
 reopen the app once.
 
-macOS doesn't always show a permission prompt for locally signed apps. If MouseRemap isn't
-listed, add it with the **+** button below the list (`~/Applications/MouseRemap.app`).
+macOS doesn't always show a permission prompt for locally signed apps. If OpenMouse isn't
+listed, add it with the **+** button below the list (`~/Applications/OpenMouse.app`).
 
 > **After every rebuild** macOS treats the app as new, because locally signed apps are
 > identified by their exact binary. Remove the old entries and grant them again, or reset
 > them with:
 >
 > ```bash
-> tccutil reset Accessibility local.mouseremap; tccutil reset ListenEvent local.mouseremap
+> tccutil reset Accessibility local.openmouse; tccutil reset ListenEvent local.openmouse
 > ```
 
 ## Using the menu
@@ -140,13 +144,13 @@ Click the mouse icon in the menu bar:
 | **Enabled** | Pause or resume all remapping |
 | **Reload Config** (⌘R) | Re-read the config file after editing it |
 | **Edit Config…** (⌘E) | Open the config file in your default editor |
-| **Launch at Login** | Start MouseRemap automatically |
+| **Launch at Login** | Start OpenMouse automatically |
 | **Open Accessibility / Input Monitoring Settings…** | Jump to the right Settings pane |
 | **Show App in Finder** | Reveal the app, to drag it into a permission list |
 
 ## Configuration
 
-The config lives at **`~/.config/mouseremap/config.json`** and is created with defaults on
+The config lives at **`~/.config/openmouse/config.json`** and is created with defaults on
 first launch. Edit it, save, then choose **Reload Config**. A mistake (for example a missing
 comma) shows an error that says what's wrong, and the previous config stays in effect.
 
@@ -259,7 +263,7 @@ Mission Control and click **+** at the top.
 ## How it works
 
 ```
-Sources/MouseRemap/
+Sources/OpenMouse/
 ├── main.swift            Menu-bar app, permissions, wiring
 ├── EventTap.swift        Intercepts extra-button and scroll events (CGEventTap)
 ├── LogitechHIDPP.swift   Talks HID++ 2.0 to Logitech mice for the gesture button
@@ -282,8 +286,8 @@ reports through Logitech's HID++ protocol. `LogitechHIDPP.swift`:
    while it's held, to software.
 4. Turns the reported presses and movement into `gesture` or `gestureUp/Down/Left/Right`.
 
-Diversion is **not stored on the mouse**. It is undone when MouseRemap quits, when the mouse
-reconnects or powers off, or when it's paired with another computer. MouseRemap reapplies it
+Diversion is **not stored on the mouse**. It is undone when OpenMouse quits, when the mouse
+reconnects or powers off, or when it's paired with another computer. OpenMouse reapplies it
 automatically on reconnect and after the Mac wakes. Other Logitech HID++ devices (for
 example a Logitech keyboard) are probed too; they simply reject the request and are ignored.
 
@@ -293,11 +297,11 @@ Protocol details come from the public documentation of the
 
 ## Privacy and security
 
-What MouseRemap **does**:
+What OpenMouse **does**:
 - Reads extra-button presses (not left/right click) and scroll events.
 - Sends the key combinations and opens the apps that **you** put in your config.
 - Sends the HID++ requests described above to Logitech devices.
-- Reads `~/.config/mouseremap/config.json`, and creates it if it's missing.
+- Reads `~/.config/openmouse/config.json`, and creates it if it's missing.
 
 What it **doesn't** do:
 - No network access, no analytics, no update checks.
@@ -311,21 +315,21 @@ What it **doesn't** do:
 Check that the binary doesn't link networking APIs (no output means none):
 
 ```bash
-nm -u build/MouseRemap.app/Contents/MacOS/MouseRemap | grep -i -E 'URLSession|socket|CFNetwork|nw_'
+nm -u build/OpenMouse.app/Contents/MacOS/OpenMouse | grep -i -E 'URLSession|socket|CFNetwork|nw_'
 ```
 
 Check the signature (ad-hoc, made on your machine):
 
 ```bash
-codesign -dv build/MouseRemap.app
+codesign -dv build/OpenMouse.app
 ```
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| Menu says **Waiting for Accessibility permission…** | Allow MouseRemap under Privacy & Security → Accessibility (or "System & App Protection Override"). Add it with **+** if it isn't listed. |
-| **Gesture button: allow Input Monitoring** | Allow it under Privacy & Security → Input Monitoring, then quit and reopen MouseRemap. |
+| Menu says **Waiting for Accessibility permission…** | Allow OpenMouse under Privacy & Security → Accessibility (or "System & App Protection Override"). Add it with **+** if it isn't listed. |
+| **Gesture button: allow Input Monitoring** | Allow it under Privacy & Security → Input Monitoring, then quit and reopen OpenMouse. |
 | **Gesture button: no Logitech mouse connected** | Wake the mouse (move it) and make sure it's connected over Bluetooth, not a USB receiver. |
 | It stopped working after rebuilding | Permissions are tied to the exact binary. Re-grant them (see [Permissions](#permissions)). |
 | Gesture button does nothing / acts strangely | Quit Logi Options+ (and its helper processes). Only one app can divert the button. |
@@ -337,22 +341,22 @@ codesign -dv build/MouseRemap.app
 Live log of what the app is doing:
 
 ```bash
-log stream --predicate 'eventMessage CONTAINS "MouseRemap"'
+log stream --predicate 'eventMessage CONTAINS "OpenMouse"'
 ```
 
 ## Uninstall
 
-1. Choose **Quit MouseRemap** from the menu (turn off **Launch at Login** first if you enabled it).
+1. Choose **Quit OpenMouse** from the menu (turn off **Launch at Login** first if you enabled it).
 2. Delete the app and its config:
 
 ```bash
-rm -rf ~/Applications/MouseRemap.app ~/.config/mouseremap
+rm -rf ~/Applications/OpenMouse.app ~/.config/openmouse
 ```
 
 3. Remove its entries from Privacy & Security → Accessibility and Input Monitoring, or:
 
 ```bash
-tccutil reset Accessibility local.mouseremap; tccutil reset ListenEvent local.mouseremap
+tccutil reset Accessibility local.openmouse; tccutil reset ListenEvent local.openmouse
 ```
 
 ## Removing Logi Options+
@@ -383,11 +387,11 @@ Ideas and pull requests for any of these are welcome.
 ## Contributing
 
 1. Fork and clone the repo.
-2. Make your change in `Sources/MouseRemap/`. Keep it small, readable and dependency-free.
+2. Make your change in `Sources/OpenMouse/`. Keep it small, readable and dependency-free.
 3. Build and try it:
 
 ```bash
-./build.sh install && open ~/Applications/MouseRemap.app
+./build.sh install && open ~/Applications/OpenMouse.app
 ```
 
 4. Open a pull request describing what you changed and which mouse/macOS you tested on.

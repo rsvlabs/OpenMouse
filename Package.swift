@@ -2,9 +2,9 @@
 import PackageDescription
 
 let package = Package(
-    name: "MouseRemap",
+    name: "OpenMouse",
     platforms: [.macOS(.v13)],
     targets: [
-        .executableTarget(name: "MouseRemap", path: "Sources/MouseRemap")
+        .executableTarget(name: "OpenMouse", path: "Sources/OpenMouse")
     ]
 )
